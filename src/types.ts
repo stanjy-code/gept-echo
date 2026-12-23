@@ -123,6 +123,19 @@ export interface SpeakingAttempt {
   audioMimeType?: string;
 }
 
+export type FontSizeStep = -2 | -1 | 0 | 1 | 2;
+
+export const FONT_SIZE_OPTIONS: Record<
+  FontSizeStep,
+  { label: string; scale: number }
+> = {
+  '-2': { label: '極小', scale: 0.85 },
+  '-1': { label: '小', scale: 0.92 },
+  '0': { label: '標準', scale: 1.0 },
+  '1': { label: '大', scale: 1.1 },
+  '2': { label: '特大', scale: 1.22 },
+};
+
 export interface AppSettings {
   geminiApiKey: string;
   geminiModel: string;
@@ -130,6 +143,7 @@ export interface AppSettings {
   preferredVoiceUri: string;
   shadowingPauseMode: boolean;
   showZhHints: boolean;
+  fontSizeStep: FontSizeStep;
 }
 
 export const GEPT_LEVEL_ORDER: GeptLevel[] = [

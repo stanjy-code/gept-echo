@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   preferredVoiceUri: '',
   shadowingPauseMode: false,
   showZhHints: true,
+  fontSizeStep: 0,
 };
 
 export function loadVocabList(): SavedVocabItem[] {

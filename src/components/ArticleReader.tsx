@@ -8,7 +8,14 @@ import {
   Volume2,
   Sparkles,
 } from 'lucide-react';
-import { Article, PlaybackSpeed, formatSpeed, getLevelMeta } from '../types';
+import {
+  Article,
+  FONT_SIZE_OPTIONS,
+  FontSizeStep,
+  PlaybackSpeed,
+  formatSpeed,
+  getLevelMeta,
+} from '../types';
 import { getWordCount } from '../data/articles';
 import { ARTICLE_AUDIO_MANIFEST } from '../data/audioManifest';
 import { normalizeLookupText } from '../services/dictionaryService';
@@ -22,6 +29,8 @@ interface ArticleReaderProps {
   speed: PlaybackSpeed;
   savedWordSet: Set<string>;
   showZhHints: boolean;
+  fontSizeStep: FontSizeStep;
+  onChangeFontSizeStep: (step: FontSizeStep) => void;
   onSelectArticle: (articleId: string) => void;
   onNextArticle: () => void;
   onOpenGenerateModal: () => void;
@@ -47,6 +56,8 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   speed,
   savedWordSet,
   showZhHints,
+  fontSizeStep,
+  onChangeFontSizeStep,
   onSelectArticle,
   onNextArticle,
   onOpenGenerateModal,
@@ -137,9 +148,20 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
   };
 
   let flatCounter = -1;
+  const fontScale = FONT_SIZE_OPTIONS[fontSizeStep]?.scale ?? 1.0;
+  const fontLabel = FONT_SIZE_OPTIONS[fontSizeStep]?.label ?? '標準';
+
+  const stepFont = (delta: -1 | 1) => {
+    const next = Math.max(-2, Math.min(2, fontSizeStep + delta)) as FontSizeStep;
+    onChangeFontSizeStep(next);
+  };
 
   return (
-    <section className="card article-card" ref={containerRef}>
+    <section
+      className="card article-card"
+      ref={containerRef}
+      style={{ '--article-font-scale': fontScale } as React.CSSProperties}
+    >
       {/* 文章頂部工具列 */}
       <div className="article-topbar">
         <div className="article-meta-pills">
@@ -159,6 +181,37 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
         </div>
 
         <div className="article-actions">
+          <div className="font-size-control" role="group" aria-label="文章字體大小">
+            <button
+              type="button"
+              className="font-size-btn"
+              disabled={fontSizeStep <= -2}
+              onClick={() => stepFont(-1)}
+              title="縮小字體"
+              aria-label="縮小文章字體"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              className="font-size-label"
+              onClick={() => onChangeFontSizeStep(0)}
+              title="點擊重設為標準字體大小"
+            >
+              {fontLabel}
+            </button>
+            <button
+              type="button"
+              className="font-size-btn"
+              disabled={fontSizeStep >= 2}
+              onClick={() => stepFont(1)}
+              title="放大字體"
+              aria-label="放大文章字體"
+            >
+              A+
+            </button>
+          </div>
+
           <div className="select-wrap">
             <select
               aria-label="選擇文章"

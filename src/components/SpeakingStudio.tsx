@@ -17,6 +17,7 @@ import {
 import {
   AppSettings,
   Article,
+  FONT_SIZE_OPTIONS,
   SpeakingAttempt,
   WordEvaluation,
 } from '../types';
@@ -321,8 +322,14 @@ export const SpeakingStudio: React.FC<SpeakingStudioProps> = ({
     [attempts]
   );
 
+  const fontScale = FONT_SIZE_OPTIONS[settings.fontSizeStep]?.scale ?? 1.0;
+
   return (
-    <section className="card speaking-card" aria-label="跟讀錄音與 AI 口說評分">
+    <section
+      className="card speaking-card"
+      aria-label="跟讀錄音與 AI 口說評分"
+      style={{ '--article-font-scale': fontScale } as React.CSSProperties}
+    >
       <div className="speaking-header">
         <div>
           <h2 className="section-title">

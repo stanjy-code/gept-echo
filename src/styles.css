@@ -682,6 +682,56 @@ textarea {
   gap: 0.45rem;
 }
 
+.font-size-control {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.font-size-btn {
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.5rem;
+  border-radius: 7px;
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 28px;
+  transition: all 0.14s ease;
+}
+
+.font-size-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.font-size-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.font-size-label {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.42rem;
+  min-width: 40px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.font-size-label:hover {
+  color: var(--primary);
+}
+
 .select-wrap {
   position: relative;
   display: inline-flex;
@@ -807,8 +857,8 @@ textarea {
 .paragraph-text {
   margin: 0;
   font-family: var(--font-reading);
-  font-size: 1.03rem;
-  line-height: 1.42;
+  font-size: calc(1.03rem * var(--article-font-scale, 1));
+  line-height: 1.44;
   color: #1e293b;
 }
 
@@ -1442,7 +1492,7 @@ textarea {
 
 .diff-passage {
   font-family: var(--font-reading);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--article-font-scale, 1));
   line-height: 1.5;
   display: flex;
   flex-wrap: wrap;
@@ -2246,8 +2296,8 @@ button.diff-word.is-selected {
   }
 
   .paragraph-text {
-    font-size: 0.99rem;
-    line-height: 1.4;
+    font-size: calc(0.99rem * var(--article-font-scale, 1));
+    line-height: 1.42;
   }
 
   .record-btn {

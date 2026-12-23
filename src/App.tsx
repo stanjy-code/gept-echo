@@ -601,6 +601,10 @@ export default function App() {
               speed={speed}
               savedWordSet={savedWordSet}
               showZhHints={settings.showZhHints}
+              fontSizeStep={settings.fontSizeStep ?? 0}
+              onChangeFontSizeStep={(step) =>
+                handleSaveSettings({ ...settings, fontSizeStep: step })
+              }
               onSelectArticle={(id) => setCurrentArticleId(id)}
               onNextArticle={handleNextArticle}
               onOpenGenerateModal={() => {
